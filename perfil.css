@@ -1,0 +1,426 @@
+:root {
+    --cor-primaria: #8B4513;
+    --cor-secundaria: #D2691E;
+    --cor-hover: #A0522D;
+    --cor-texto: #3b2416;
+    --cor-clara: #fff3e6;
+    --sombra-suave: 0 4px 12px rgba(0,0,0,0.08);
+    --transicao-padrao: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(135deg, #FFF5E6 0%, #FFE4CC 50%, #FFDAB9 100%);
+    color: var(--cor-texto);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding-top: 80px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+}
+
+/* Header */
+.topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    z-index: 1000;
+}
+
+.topbar h2 {
+    color: var(--cor-primaria);
+    font-weight: 700;
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+.btn-voltar, .btn-salvar {
+    background: var(--cor-primaria);
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transicao-padrao);
+    font-family: 'Montserrat', sans-serif;
+}
+
+.btn-voltar:hover, .btn-salvar:hover {
+    background: var(--cor-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(139, 69, 19, 0.25);
+}
+
+/* Container Principal */
+.container-perfil {
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+/* Foto de Perfil */
+.foto-area {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 3rem;
+}
+
+.foto-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.foto {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--cor-primaria);
+    box-shadow: var(--sombra-suave);
+    transition: var(--transicao-padrao);
+}
+
+.foto-placeholder {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 4px solid var(--cor-primaria);
+    background: var(--cor-clara);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--sombra-suave);
+}
+
+.foto-placeholder .profile-icon {
+    color: var(--cor-primaria);
+    width: 60px;
+    height: 60px;
+}
+
+.foto:hover {
+    transform: scale(1.05);
+}
+
+.editar-foto {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    background: var(--cor-primaria);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: var(--transicao-padrao);
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--sombra-suave);
+    z-index: 10;
+}
+
+.editar-foto:hover {
+    background: var(--cor-hover);
+    transform: scale(1.1);
+}
+
+/* Formulário */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+}
+
+.campo.full {
+    grid-column: 1 / -1;
+    margin-bottom: 1.5rem;
+}
+
+.campo label {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--cor-primaria);
+    font-size: 0.95rem;
+}
+
+.campo input, .campo textarea {
+    padding: 0.8rem 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.95rem;
+    transition: var(--transicao-padrao);
+    background: white;
+}
+
+.campo input:focus, .campo textarea:focus {
+    outline: none;
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
+}
+
+.campo textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Seções de Preferências */
+.preferencias-section, .categorias-favoritas, .acoes-perfil {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: var(--sombra-suave);
+    margin-bottom: 2rem;
+}
+
+.preferencias-title {
+    color: var(--cor-primaria);
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+}
+
+/* Toggle Switch */
+.toggle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.toggle-row:last-child {
+    border-bottom: none;
+}
+
+.toggle-row span {
+    font-weight: 500;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: var(--transicao-padrao);
+    border-radius: 24px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: var(--transicao-padrao);
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: var(--cor-primaria);
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+/* Categorias Favoritas */
+.categorias-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.categoria-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem;
+    border: 2px solid #f0f0f0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transicao-padrao);
+    font-weight: 500;
+}
+
+.categoria-checkbox:hover {
+    border-color: var(--cor-primaria);
+    transform: translateY(-2px);
+}
+
+.categoria-checkbox input {
+    display: none;
+}
+
+.categoria-checkbox input:checked + .checkmark {
+    background: var(--cor-primaria);
+    border-color: var(--cor-primaria);
+}
+
+.categoria-checkbox input:checked + .checkmark::after {
+    content: "✓";
+    color: white;
+    font-weight: bold;
+}
+
+.checkmark {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transicao-padrao);
+    background: white;
+}
+
+/* Ações do Perfil */
+.lista-acoes {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.acao-item {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    text-decoration: none;
+    color: var(--cor-texto);
+    border-radius: 8px;
+    transition: var(--transicao-padrao);
+    border: 1px solid transparent;
+}
+
+.acao-item:hover {
+    background: var(--cor-clara);
+    border-color: var(--cor-primaria);
+    transform: translateX(5px);
+}
+
+.acao-item.sair {
+    color: #dc3545;
+    margin-top: 1rem;
+    border-top: 1px solid #f0f0f0;
+    padding-top: 1.5rem;
+}
+
+.acao-item.sair:hover {
+    background: #ffe6e6;
+    border-color: #dc3545;
+}
+
+.acao-icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 1rem;
+    background: var(--cor-clara);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.acao-text {
+    flex: 1;
+    font-weight: 500;
+}
+
+.acao-arrow {
+    color: #999;
+    font-size: 1.2rem;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .container-perfil {
+        margin: 1rem auto;
+        padding: 0 1rem;
+    }
+    
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .categorias-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .topbar {
+        padding: 1rem;
+    }
+    
+    .topbar h2 {
+        font-size: 1.5rem;
+    }
+    
+    .btn-voltar, .btn-salvar {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding-top: 70px;
+    }
+    
+    .foto-area {
+        width: 120px;
+        height: 120px;
+        margin-bottom: 2rem;
+    }
+    
+    .preferencias-section, .categorias-favoritas, .acoes-perfil {
+        padding: 1.5rem;
+    }
+}

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil do Usuário - Refúgio Doce</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="perfil.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <button class="btn-voltar" onclick="history.back()">⟵ Voltar</button>
+        <h2>Meu Perfil</h2>
+        <button class="btn-salvar">✔ Salvar</button>
+    </header>
+
+    <section class="container-perfil">
+
+        <div class="foto-area">
+            <div class="foto-container">
+                <img src="" alt="Foto de perfil" class="foto" id="userPhoto" style="display: none;">
+                <div class="foto-placeholder" id="photoPlaceholder">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" fill="currentColor" class="bi bi-person-circle profile-icon" viewBox="0 0 16 16">
+                        <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
+                        <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"/>
+                    </svg>
+                </div>
+            </div>
+            <input type="file" id="photoInput" accept="image/*" style="display: none;">
+            <button class="editar-foto" onclick="document.getElementById('photoInput').click()">✎</button>
+        </div>
+
+        <div class="form-grid">
+
+            <div class="campo">
+                <label>Nome</label>
+                <input type="text" value="Maria">
+            </div>
+
+            <div class="campo">
+                <label>Sobrenome</label>
+                <input type="text" value="de Almeida">
+            </div>
+
+            <div class="campo">
+                <label>Cidade</label>
+                <input type="text" value="São Carlos">
+            </div>
+
+            <div class="campo">
+                <label>Nascimento</label>
+                <input type="text" value="25/04/1995">
+            </div>
+
+        </div>
+
+        <div class="campo full">
+            <label>Biografia</label>
+            <textarea rows="4">Sou apaixonada por confeitaria e sempre busco os melhores bolos para minhas celebrações especiais!</textarea>
+        </div>
+
+        <div class="campo full">
+            <label>Profissão</label>
+            <input type="text" value="Confeiteira">
+        </div>
+
+        <!-- NOVAS OPÇÕES ESPECÍFICAS DO SITE -->
+        <div class="preferencias-section">
+            <h3 class="preferencias-title">Preferências</h3>
+            
+            <div class="toggle-row">
+                <span>Receber promoções especiais</span>
+                <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="toggle-row">
+                <span>Notificações de novos sabores</span>
+                <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="toggle-row">
+                <span>Lembretes de aniversário</span>
+                <label class="switch">
+                    <input type="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <div class="categorias-favoritas">
+            <h3 class="preferencias-title">Categorias Favoritas</h3>
+            <div class="categorias-grid">
+                <label class="categoria-checkbox">
+                    <input type="checkbox" checked>
+                    <span class="checkmark"></span>
+                    Bolos de Festa
+                </label>
+                <label class="categoria-checkbox">
+                    <input type="checkbox" checked>
+                    <span class="checkmark"></span>
+                    Bolos Caseiros
+                </label>
+                <label class="categoria-checkbox">
+                    <input type="checkbox">
+                    <span class="checkmark"></span>
+                    Bolos Fitness
+                </label>
+                <label class="categoria-checkbox">
+                    <input type="checkbox">
+                    <span class="checkmark"></span>
+                    Doces Finos
+                </label>
+            </div>
+        </div>
+
+        <!-- MENU DE AÇÕES - APENAS MEUS PEDIDOS -->
+        <div class="acoes-perfil">
+            <h3 class="preferencias-title">Minha Conta</h3>
+            <div class="lista-acoes">
+                <a href="#" class="acao-item">
+                    <span class="acao-icon"></span>
+                    <span class="acao-text">Meus Pedidos</span>
+                    <span class="acao-arrow">›</span>
+                </a>
+                <a href="#" class="acao-item sair" id="logoutBtn">
+                    <span class="acao-icon"></span>
+                    <span class="acao-text">Sair</span>
+                    <span class="acao-arrow">›</span>
+                </a>
+            </div>
+        </div>
+
+    </section>
+
+    <script src="perfil.js"></script>
+</body>
+</html>
